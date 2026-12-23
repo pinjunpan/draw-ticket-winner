@@ -36,3 +36,35 @@ function createTicket() {
     return ticket
   }
 }
+
+function drawWinner(players, prize) {
+  // 將輸出的部分放到 announceMsg 中進行處理，將抽與公布的動作分開
+
+  //隨機得獎名單的索引
+  const index = Math.floor(Math.random() * players.length)
+  //將抽出的名單刪除，避免重複，使用.splice()的回傳值是被刪除的陣列
+  //陣列改物件，以便announceMsg()取得屬性
+  const Winner = players.splice(index, 1)[0]
+
+  //抽出得獎者後，呼叫announceMsg()公布
+  announceMsg(Winner, prize)
+}
+
+function announceMsg(winner, prize) {
+  console.log(`${winner.ticket} | ${encodeName(winner.name)} | ${encodeEmail(winner.email)} | ${prize}`)
+}
+
+function encodeName(name) {
+  //擷取前兩個字符，其餘字符以*代替
+  return name.slice(0, 2).concat(('*').repeat(name.length - 2))
+}
+
+function encodeEmail(email) {
+  //將'@'前後分成兩部分
+  let frontEmail = email.slice(0, email.indexOf('@'))
+  let endEmail = email.slice(email.indexOf('@'))
+
+  //把@前的字串用無條件捨去顯示一半，其餘用...取代
+  //再合併@後的字串
+  return frontEmail.slice(0, Math.floor(frontEmail.length / 2)).concat('...').concat(endEmail)
+}
