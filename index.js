@@ -68,3 +68,22 @@ function encodeEmail(email) {
   //再合併@後的字串
   return frontEmail.slice(0, Math.floor(frontEmail.length / 2)).concat('...').concat(endEmail)
 }
+
+// 1. each player gets a lottery ticket
+for (let i = 0; i < players.length; i++) {
+  //物件可以透過[]新增屬性，對應到announceMsg的winner.ticket
+  players[i]['ticket'] = createTicket()
+}
+//drawWinner()隨機選取index，會跟tickets順序不同
+//console.log(tickets)
+
+// 2. draw 3 winners and announce the results
+drawWinner(players, '頭獎')
+drawWinner(players, '貮獎')
+drawWinner(players, '叁獎')
+
+// 3. the rest of players get participation award
+for (let i = 0; i < players.length; i++) {
+  //呼叫announceMsg()顯示'參加獎'，其餘參加者用迴圈遞迴
+  announceMsg(players[i], '參加獎')
+}
